@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Iniciar sesion";
+}
+
+<h1>Iniciar sesion</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label>Correo</label>
+        <input type="email" name="correo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Contrasena</label>
+        <input type="password" name="contrasena" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>
+
+<br />
+
+<a href="/Cuenta/Registro">Crear cuenta</a>
+<br />
+<a href="/Cuenta/Recuperar">Olvide mi contrasena</a>

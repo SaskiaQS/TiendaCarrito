@@ -1,0 +1,39 @@
+@model TiendaCarrito.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<h1>Editar producto</h1>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="Nombre" class="form-control" value="@Model.Nombre" />
+    </div>
+
+    <div class="mb-3">
+        <label>Descripcion</label>
+        <input type="text" name="Descripcion" class="form-control" value="@Model.Descripcion" />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio</label>
+        <input type="number" name="Precio" class="form-control" value="@Model.Precio" />
+    </div>
+
+    <div class="mb-3">
+        <label>Stock</label>
+        <input type="number" name="Stock" class="form-control" value="@Model.Stock" />
+    </div>
+
+    <div class="mb-3">
+        <label>Imagen</label>
+        <input type="text" name="Imagen" class="form-control" value="@Model.Imagen" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a class="btn btn-secondary" href="/Admin/Productos">Cancelar</a>
+</form>

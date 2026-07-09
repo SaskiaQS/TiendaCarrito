@@ -1,0 +1,38 @@
+@model List<TiendaCarrito.Models.PedidoDetalle>
+
+@{
+    ViewData["Title"] = "Detalle del pedido";
+    var pedido = ViewBag.Pedido;
+}
+
+<h1>Detalle del pedido</h1>
+
+<p><strong>Pedido:</strong> @pedido.Id</p>
+<p><strong>Fecha:</strong> @pedido.Fecha</p>
+<p><strong>Estado:</strong> @pedido.Estado</p>
+<p><strong>Total:</strong> @pedido.Total Gs</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NombreProducto</td>
+                <td>@item.Precio Gs</td>
+                <td>@item.Cantidad</td>
+                <td>@item.Subtotal Gs</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" href="/Pedidos/Historial">Volver</a>

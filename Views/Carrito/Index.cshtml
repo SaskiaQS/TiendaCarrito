@@ -1,0 +1,61 @@
+@model List<TiendaCarrito.Models.CarritoItem>
+
+@{
+    ViewData["Title"] = "Carrito";
+}
+
+<h1>Carrito de compras</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        El carrito esta vacio.
+    </div>
+
+    <a class="btn btn-primary" href="/Productos">Volver a productos</a>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NombreProducto</td>
+                    <td>@item.Precio Gs</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" href="/Carrito/Restar/@item.ProductoId">-</a>
+
+                        @item.Cantidad
+
+                        <a class="btn btn-sm btn-secondary" href="/Carrito/Sumar/@item.ProductoId">+</a>
+                    </td>
+                    <td>@item.Subtotal Gs</td>
+                    <td>
+                        <a class="btn btn-danger" href="/Carrito/Eliminar/@item.ProductoId">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Subtotal: @ViewBag.Subtotal Gs</h4>
+    <h4>Impuesto 10%: @ViewBag.Impuesto Gs</h4>
+    <h3>Total: @ViewBag.Total Gs</h3>
+
+    <br />
+
+    <a class="btn btn-primary" href="/Productos">Seguir comprando</a>
+    <a class="btn btn-warning" href="/Carrito/Vaciar">Vaciar carrito</a>
+    <a class="btn btn-success" href="/Pedidos/Pago">Finalizar compra</a>
+}

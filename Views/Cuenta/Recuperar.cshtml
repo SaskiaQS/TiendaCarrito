@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Recuperar contrasena";
+}
+
+<h1>Recuperar contrasena</h1>
+
+<p>Esta es una recuperacion simulada para el proyecto.</p>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label>Correo</label>
+        <input type="email" name="correo" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Recuperar</button>
+</form>
+
+<br />
+
+<a href="/Cuenta/Login">Volver al login</a>

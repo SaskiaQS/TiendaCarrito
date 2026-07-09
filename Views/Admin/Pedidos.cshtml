@@ -1,0 +1,53 @@
+@model List<TiendaCarrito.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Pedidos admin";
+}
+
+<h1>Gestion de pedidos</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        No hay pedidos registrados.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Usuario</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Cambiar estado</th>
+                <th>Detalle</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var pedido in Model)
+            {
+                <tr>
+                    <td>@pedido.Id</td>
+                    <td>@pedido.UsuarioId</td>
+                    <td>@pedido.Fecha</td>
+                    <td>@pedido.Total Gs</td>
+                    <td>@pedido.Estado</td>
+                    <td>
+                        <a class="btn btn-warning" href="/Admin/CambiarEstado/@pedido.Id?estado=Pendiente">Pendiente</a>
+                        <a class="btn btn-info" href="/Admin/CambiarEstado/@pedido.Id?estado=Enviado">Enviado</a>
+                        <a class="btn btn-success" href="/Admin/CambiarEstado/@pedido.Id?estado=Entregado">Entregado</a>
+                    </td>
+                    <td>
+                        <a class="btn btn-secondary" href="/Admin/DetallePedido/@pedido.Id">Ver</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-secondary" href="/Admin">Volver</a>

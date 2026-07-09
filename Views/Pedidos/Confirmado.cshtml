@@ -1,0 +1,19 @@
+@model TiendaCarrito.Models.Pedido
+
+@{
+    ViewData["Title"] = "Pedido confirmado";
+}
+
+<h1>Pedido confirmado</h1>
+
+<div class="alert alert-success">
+    Su compra fue registrada correctamente.
+</div>
+
+<p><strong>Numero de pedido:</strong> @Model.Id</p>
+<p><strong>Fecha:</strong> @Model.Fecha</p>
+<p><strong>Total:</strong> @Model.Total Gs</p>
+<p><strong>Estado:</strong> @Model.Estado</p>
+
+<a class="btn btn-primary" href="/Productos">Volver a productos</a>
+<a class="btn btn-secondary" href="/Pedidos/Historial">Ver historial</a>

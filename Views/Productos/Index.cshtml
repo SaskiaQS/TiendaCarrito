@@ -1,0 +1,52 @@
+@model List<TiendaCarrito.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h1>Productos</h1>
+
+<p>Lista de productos disponibles en la tienda.</p>
+
+<p>Puede navegar los productos usando el teclado y seleccionar los botones para agregar productos al carrito.</p>
+
+<div class="row">
+    @foreach (var producto in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4">
+                @if (producto.Imagen != "")
+                {
+                    <img src="/imagenes/@producto.Imagen" class="card-img-top imagen-producto" alt="@producto.Nombre" />
+                }
+
+                <div class="card-body">
+                    <h4>@producto.Nombre</h4>
+
+                    <p>@producto.Descripcion</p>
+
+                    <p>
+                        <strong>Precio:</strong> @producto.Precio Gs
+                    </p>
+
+                    <p>
+                        <strong>Stock:</strong> @producto.Stock
+                    </p>
+
+                    @if (producto.Stock > 0)
+                    {
+                        <a class="btn btn-primary" href="/Carrito/Agregar/@producto.Id">
+                            Agregar al carrito
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="btn btn-secondary disabled">
+                            Sin stock
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

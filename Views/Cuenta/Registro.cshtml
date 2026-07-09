@@ -1,0 +1,37 @@
+@model TiendaCarrito.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<h1>Registro de usuario</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Correo</label>
+        <input type="email" name="Correo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Contrasena</label>
+        <input type="password" name="Contrasena" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrarse</button>
+</form>
+
+<br />
+
+<a href="/Cuenta/Login">Ya tengo cuenta</a>

@@ -1,0 +1,52 @@
+@model List<TiendaCarrito.Models.CarritoItem>
+
+@{
+    ViewData["Title"] = "Pago";
+}
+
+<h1>Pago simulado</h1>
+
+<p>Revise su compra antes de confirmar el pedido.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NombreProducto</td>
+                <td>@item.Precio Gs</td>
+                <td>@item.Cantidad</td>
+                <td>@item.Subtotal Gs</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Subtotal: @ViewBag.Subtotal Gs</h4>
+<h4>Impuesto 10%: @ViewBag.Impuesto Gs</h4>
+<h3>Total: @ViewBag.Total Gs</h3>
+
+<br />
+
+<form method="post" action="/Pedidos/ConfirmarPago">
+    <div class="mb-3">
+        <label>Forma de pago</label>
+        <select name="formaPago" class="form-control">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Confirmar pago</button>
+    <a class="btn btn-secondary" href="/Carrito">Volver al carrito</a>
+</form>

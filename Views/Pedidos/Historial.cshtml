@@ -1,0 +1,45 @@
+@model List<TiendaCarrito.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Historial";
+}
+
+<h1>Historial de compras</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Todavia no tiene compras realizadas.
+    </div>
+
+    <a class="btn btn-primary" href="/Productos">Comprar productos</a>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Detalle</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var pedido in Model)
+            {
+                <tr>
+                    <td>@pedido.Id</td>
+                    <td>@pedido.Fecha</td>
+                    <td>@pedido.Total Gs</td>
+                    <td>@pedido.Estado</td>
+                    <td>
+                        <a class="btn btn-info" href="/Pedidos/Detalle/@pedido.Id">Ver</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
